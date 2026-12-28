@@ -18,9 +18,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b2126);--ink:light-dark(#10282d,#eef8f8);--soft:light-dark(#466066,#a9c6ca);--sky:light-dark(#0c6f7e,#0d4e5a);--sky2:light-dark(#7fd0d3,#1b7683);--act:light-dark(#0c6f7e,#7fd0d3);--field:light-dark(#e3f4f3,#12323a);--line:light-dark(#b9d6d8,#2b535b);--red:light-dark(#d3261c,#ff6a57);--onred:light-dark(#fff,#2a0502);--snow:light-dark(#fff,#cfe6e8);--shade:light-dark(#cfe9ec,#8fb9be);--far:light-dark(#4fb0ba,#14606d);--r:10px;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);--bar:calc(62px + var(--bot))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;accent-color:var(--red);caret-color:var(--red)}
+html{background:var(--sky);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;accent-color:var(--red);caret-color:var(--red)}
 ::selection{background:var(--sky2);color:#10282d}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--bar) + 24px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--bar) + 24px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--sky);z-index:8}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:40px}h2{font-size:32px;margin-bottom:8px}h3{font-size:23px}h2:focus{outline:0}
@@ -29,7 +29,7 @@ p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
 .hero{background:var(--sky);color:#fff;padding-top:var(--top)}
 .hero .wrap{padding-block:18px 16px}.hero p{font-weight:500;margin:4px 0 0}
 .hero svg{display:none;width:100%;height:190px}
-.vandaag .hero,.intro0 .hero{background:linear-gradient(var(--sky),var(--sky2))}
+.vandaag .hero,.intro0 .hero{background:linear-gradient(var(--sky) var(--top),var(--sky2))}
 .vandaag .hero .wrap,.intro0 .hero .wrap{padding-bottom:0}
 .vandaag .hero svg,.intro0 .hero svg{display:block}
 @media(min-width:700px){.hero svg{height:300px}}
