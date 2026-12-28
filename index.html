@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skiklaar trainingsapp</title>
 <meta name="claude:search" content="Een trainingsapp in het Nederlands om je voor te bereiden op een skivakantie, op piste en in het park. Je stelt je vertrekdatum, niveau, materiaal en pijnlijke plekken in en krijgt een schema op maat met timer, afvinklijst, zelftest en een onderzoeksverslag met bronnen. Turquoise skiposter met een berg waarop je afdaalt naar je vertrekdag.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,64 +11,97 @@
 <meta name="theme-color" content="#0c6f7e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Skiklaar">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2126);--ink:light-dark(#10282d,#eef8f8);--soft:light-dark(#466066,#a9c6ca);--sky:light-dark(#0c6f7e,#0d4e5a);--sky2:light-dark(#7fd0d3,#1b7683);--field:light-dark(#e3f4f3,#12323a);--line:light-dark(#b9d6d8,#2b535b);--red:light-dark(#d3261c,#ff6a57);--onred:light-dark(#fff,#2a0502);--snow:light-dark(#fff,#cfe6e8);--shade:light-dark(#cfe9ec,#8fb9be);--far:light-dark(#4fb0ba,#14606d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2126);--ink:light-dark(#10282d,#eef8f8);--soft:light-dark(#466066,#a9c6ca);--sky:light-dark(#0c6f7e,#0d4e5a);--sky2:light-dark(#7fd0d3,#1b7683);--act:light-dark(#0c6f7e,#7fd0d3);--field:light-dark(#e3f4f3,#12323a);--line:light-dark(#b9d6d8,#2b535b);--red:light-dark(#d3261c,#ff6a57);--onred:light-dark(#fff,#2a0502);--snow:light-dark(#fff,#cfe6e8);--shade:light-dark(#cfe9ec,#8fb9be);--far:light-dark(#4fb0ba,#14606d);--r:10px;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);--bar:calc(62px + var(--bot))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(30px,5vw,40px);margin-bottom:12px}h3{font-size:23px}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;accent-color:var(--red);caret-color:var(--red)}
+::selection{background:var(--sky2);color:#10282d}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--bar) + 24px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--sky);z-index:8}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:40px}h2{font-size:32px;margin-bottom:8px}h3{font-size:23px}h2:focus{outline:0}
 p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
-.wrap{max-width:1000px;margin:auto;padding-inline:max(5vw,16px)}
-.hero{background:linear-gradient(var(--sky),var(--sky2));color:#fff;position:relative;overflow:hidden}
-.hero .wrap{position:relative;z-index:1;padding-top:26px}
-.hero p{font-size:18px;font-weight:500;margin:8px 0 0}
-.hero svg{display:block;width:100%;height:clamp(230px,38vw,380px);margin-top:0}
-.hero text{font:700 17px Barlow,sans-serif;fill:#10282d}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav div{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding-block:6px}
-nav button{flex:1 0 auto;background:none;border:0;padding:0 14px;font-weight:500}
-nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
-main{padding-block:28px}section{margin-bottom:44px}
-button,select,input,textarea{font:inherit;font-size:17px;color:inherit}
-button{min-height:46px;border-radius:6px;border:2px solid var(--ink);background:none;padding:6px 16px;cursor:pointer;touch-action:manipulation}
-button.go{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:700;font-size:19px;padding-inline:24px}
-button.link{border:0;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 10px}
-input[type=range],input[type=checkbox]{accent-color:var(--red)}input[type=range]{width:100%;height:44px;margin:0}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.note{background:var(--field);padding:14px 16px;border-radius:6px;margin:0 0 16px;max-width:none}
+.wrap{max-width:720px;margin:auto;padding-inline:20px}
+.hero{background:var(--sky);color:#fff;padding-top:var(--top)}
+.hero .wrap{padding-block:18px 16px}.hero p{font-weight:500;margin:4px 0 0}
+.hero svg{display:none;width:100%;height:190px}
+.vandaag .hero,.intro0 .hero{background:linear-gradient(var(--sky),var(--sky2))}
+.vandaag .hero .wrap,.intro0 .hero .wrap{padding-bottom:0}
+.vandaag .hero svg,.intro0 .hero svg{display:block}
+@media(min-width:700px){.hero svg{height:300px}}
+.vlag{animation:plant .7s .25s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes plant{from{transform:translateY(-70px);opacity:0}}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:var(--bot)}
+nav .wrap{display:flex;padding-inline:4px}
+nav button{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;height:61px;min-height:0;padding:0;border:0;border-radius:var(--r);background:none;color:var(--soft);font-size:13px;font-weight:500;line-height:1.2}
+nav button[aria-current=page]{color:var(--act);font-weight:700}
+.ic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}[aria-current=page] .ic{fill:var(--field)}
+main{padding-block:22px}section{margin-bottom:36px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:48px;border-radius:var(--r);border:2px solid var(--ink);background:none;padding:6px 16px;font-weight:500;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .15s,background-color .15s,color .15s}
+button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:not(.go,.link,[aria-pressed=true],[aria-current],:disabled):hover{background:var(--field)}.go:hover{filter:brightness(.93)}}
+button.go{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:700;font-size:20px;min-height:58px;width:100%}
+button.link,a.link{border:0;padding:0 2px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+:is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid var(--act);outline-offset:2px}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;min-height:50px;border:2px solid var(--line);border-radius:var(--r);background:var(--bg);padding:6px 12px;font-variant-numeric:tabular-nums}
+textarea::placeholder{color:var(--soft);opacity:1}
+input[type=range]{width:100%;height:44px;margin:0;touch-action:pan-y}
+.row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.seg{display:flex;gap:4px;background:var(--field);border-radius:calc(var(--r) + 4px);padding:4px;margin-bottom:10px}
+.seg button{flex:1;border:0;min-height:44px;padding:4px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-color:var(--line);padding-inline:14px;background:var(--bg)}
+:is(.seg,.chips) button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.note{background:var(--field);padding:16px;border-radius:calc(var(--r) + 4px);margin:0 0 16px;max-width:none}.note>:last-child{margin-bottom:0}
 .warn{background:var(--red);color:var(--onred);font-weight:500}
-.ex{border-top:2px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
-.ex p{margin:2px 0;color:var(--soft)}.ex .dose{font-weight:700;color:var(--ink)}
-.sets{display:flex;gap:8px;flex-wrap:wrap;align-content:start;justify-content:end}
-.sets button{width:50px;height:50px;padding:0;border-radius:50%;font-weight:700}
+.meta,.hint{color:var(--soft)}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}.ask .seg{margin:0;flex:none;background:none;padding:0}.ask .seg button{min-width:60px;border:2px solid var(--line)}.ask .seg button[aria-pressed=true]{border-color:var(--ink)}
+#pijn{border-block:1px solid var(--line);padding:12px 0;margin:14px 0 16px;scroll-margin-top:calc(var(--top) + 12px)}#pijn .chips{margin-top:12px}
+.list{list-style:none;padding:0;margin:0 0 26px}.list li{margin:0;max-width:none;border-bottom:1px solid var(--line)}
+.list button{width:100%;border:0;border-radius:0;display:flex;gap:14px;align-items:center;text-align:start;min-height:62px;padding:8px 0}
+.list button:active{transform:none;background:var(--field)}
+.list span{flex:1}.list small{display:block;font-size:15px;color:var(--soft);font-weight:400}.list b{font-weight:700}
+.list .dag{flex:0 0 46px;text-align:center;font:700 25px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.list .dag small{font:500 14px/1.3 Barlow,sans-serif}
+.list em{font-style:normal;font-size:15px;color:var(--soft)}.list .nu{background:var(--field);border-radius:var(--r)}
+.list .ic{color:var(--soft);width:22px;height:22px}.list .ok{color:var(--red);fill:var(--red)}
+.lh{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding-top:var(--top);font-variant-numeric:tabular-nums;color:var(--soft)}
+.lh button{border:0;padding:0;width:44px;min-height:44px;display:grid;place-items:center;margin-inline-start:-10px;color:var(--ink)}
+.prog{flex:1;display:flex;gap:4px}.prog i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background-color .2s}.prog .d{background:var(--act)}.prog .n{background:var(--red)}
+.live main{padding-top:10px;padding-bottom:180px}.live .hero,.live nav{display:none}
+.live h2{font-size:42px}.live .dose{font-size:21px;font-weight:700}
+.sets{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.sets button{width:62px;height:62px;padding:0;border-radius:50%;font-weight:700;font-size:21px;display:grid;place-items:center}
 .sets button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onred)}
-.ex .row{grid-column:1/-1;gap:4px 14px}.ex .row button,.ex .row a{font-size:16px;min-height:44px;display:inline-flex;align-items:center}
-fieldset{border:0;padding:0;margin:0 0 32px}legend{font:700 25px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
-label span,.lab{display:block;font-weight:500;margin-bottom:4px}label small{display:block;color:var(--soft);font-size:15px;line-height:1.35;margin-top:4px}
-label.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0}label.chk input{width:24px;height:24px;flex:none;margin:1px 0}
-.days label{flex:1 0 42px;text-align:center}.days input{position:absolute;opacity:0}.days b{display:grid;place-items:center;height:46px;border:2px solid var(--line);border-radius:6px;font-weight:500}
-.days input:checked+b{background:var(--ink);color:var(--bg);border-color:var(--ink)}.days input:focus-visible+b{outline:3px solid var(--red)}
-.kg{display:flex;gap:8px;align-items:center}.kg span{margin:0;font-size:16px}.kg input{width:92px!important}
-.days{display:flex;gap:6px;position:relative}
-.plan{list-style:none;padding:0;margin:0 0 26px}.plan button{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;text-align:start;align-items:center;min-height:54px;padding:6px 2px}
-.plan .nu{background:var(--field);font-weight:700}.plan i{font-style:normal;color:var(--soft)}.plan .ok{color:var(--red);font-weight:700}
-.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 12px;align-items:center;margin:14px 0}
-.bar b{display:block;background:var(--sky);color:#fff;padding:5px 8px;border-radius:3px;white-space:nowrap;min-width:62px}.bar b.top{background:var(--red);color:var(--onred)}
-.facts{display:grid;gap:22px}.facts>div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 22px;border-top:2px solid var(--line);padding-top:14px}
-.facts strong{font:700 36px/1 "Barlow Condensed",sans-serif;color:var(--red)}.facts.body strong{font-size:27px;color:var(--ink)}
-ul,ol{padding-inline-start:22px;margin:0 0 14px}li{margin-bottom:6px;max-width:68ch}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
-#timer{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);z-index:9;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center}
-#timer[hidden]{display:none}#timer b{font:700 38px/1 "Barlow Condensed",sans-serif;min-width:74px;font-variant-numeric:tabular-nums}#timer span{flex:1}#timer button{border-color:currentColor}
-table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line)}
-@media(max-width:560px){nav button{padding:0 9px;font-size:16px}.facts>div,.bar{grid-template-columns:minmax(0,1fr)}.bar{gap:2px}.bar b{margin-bottom:8px}.plan button{grid-template-columns:78px minmax(0,1fr) auto}td,th{font-size:15px;padding-inline:3px}}
+.sets .volg{border-color:var(--red)}
+.foot{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + var(--bot))}
+.foot .wrap{display:flex;gap:10px}.foot .terug{flex:none;width:58px;min-height:58px;padding:0;display:grid;place-items:center;border-color:var(--line)}
+.kg{display:flex;gap:12px;align-items:center;margin-bottom:14px}.kg span{margin:0}.kg input{width:110px!important}
+.stap li{margin-bottom:12px}
+fieldset{border:0;padding:0;margin:0 0 36px}fieldset[hidden]{display:none}legend{font:700 28px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 16px}
+label span,.lab{display:block;font-weight:500;margin-bottom:5px}label small{display:block;color:var(--soft);font-size:15px;line-height:1.35;margin-top:5px}
+label.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0}label.chk input{width:24px;height:24px;flex:none;margin:1px 0}
+.days{display:flex;gap:5px;position:relative}.days label{flex:1;text-align:center}.days input{position:absolute;opacity:0}.days b{display:grid;place-items:center;height:48px;border:2px solid var(--line);border-radius:var(--r);font-weight:500}
+.days input:checked+b{background:var(--ink);color:var(--bg);border-color:var(--ink)}.days input:focus-visible+b{outline:3px solid var(--act);outline-offset:2px}
+.bar{display:grid;gap:2px;margin:12px 0}
+.bar b{display:block;background:var(--sky);color:#fff;padding:5px 8px;border-radius:4px;white-space:nowrap;min-width:62px}.bar b.top{background:var(--red);color:var(--onred)}
+.facts{display:grid;gap:22px}.facts>div{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:16px}.facts>div:first-child{border:0;padding-top:0}
+.facts strong{font:700 32px/1.05 "Barlow Condensed",sans-serif;color:var(--red)}.facts.body strong{font-size:27px;color:var(--ink)}.facts h3{font:700 18px/1.3 Barlow,sans-serif}
+ul,ol{padding-inline-start:22px;margin:0 0 14px}li{margin-bottom:8px;max-width:68ch}
+details{border-bottom:1px solid var(--line)}details>:last-child{margin-bottom:22px}
+summary{cursor:pointer;font-weight:700;min-height:62px;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);flex:none;margin:-5px 5px 0 0;transition:transform .2s}[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+summary h2{font-size:25px;margin:0}
+#timer{position:fixed;inset:auto 0 var(--bar);background:var(--ink);color:var(--bg);z-index:9;padding:10px max(20px,calc(50vw - 340px));display:flex;gap:8px;align-items:center}
+.live #timer{bottom:calc(83px + var(--bot))}
+#timer[hidden]{display:none}#timer b{font:700 44px/1 "Barlow Condensed",sans-serif;min-width:84px;font-variant-numeric:tabular-nums}#timer span{flex:1;line-height:1.2}#timer button{border-color:currentColor;padding-inline:12px}
+#toast{position:fixed;inset:calc(var(--top) + 10px) 20px auto;margin:auto;max-width:420px;z-index:10;background:var(--ink);color:var(--bg);font-weight:500;padding:14px 18px;border-radius:calc(var(--r) + 4px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.2s;pointer-events:none}#toast.on{opacity:1;visibility:visible;transform:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:11px 4px;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -79,13 +112,14 @@ table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:9px 6px
 <path d="M-20 380Q180 300 300 190 385 105 470 48 500 30 530 52 640 130 720 215 830 320 1020 350V380Z" fill="var(--snow)"/>
 <path d="M500 34Q515 34 530 52 640 130 720 215 830 320 1020 350V380H640Q560 300 590 235 545 190 556 130 510 80 500 34Z" fill="var(--shade)"/>
 <path id="piste" d="M500 50C470 100 560 120 520 160S380 190 430 240 640 250 590 300 330 310 380 352" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-<g id="flags"></g>
 <path d="M90 380l22-62 22 62ZM128 380l28-84 28 84ZM860 380l26-76 26 76ZM905 380l20-58 20 58Z" fill="#0c5561"/>
 <g id="skier"><path d="M-20 12 20 4M-16 17 24 9" stroke="#10282d" stroke-width="3" stroke-linecap="round"/><path d="M-2 8 8-2-3-10 5-22" stroke="#d3261c" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4-18 16-10 8 6" stroke="#10282d" stroke-width="2.5" fill="none"/><circle cx="8" cy="-31" r="7" fill="#10282d"/></g>
+<g id="flags"></g>
 </svg></header>
-<nav hidden id="nav"><div class="wrap" id="tabs"></div></nav>
+<nav hidden id="nav" aria-label="Hoofdmenu"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="main"><p>De app laadt…</p></main>
-<div id="timer" hidden role="timer"><b></b><span></span><button id="tstop">Stop</button></div>
+<div id="timer" hidden role="timer"><b></b><span></span><button id="tplus" aria-label="15 seconden langer">+15</button><button id="tstop">Stop</button></div>
+<div id="toast" role="status"></div>
 <script src="plan.js"></script>
 <script>
 {
@@ -101,7 +135,7 @@ const TESTS = [
 ]
 const FIELDS = TESTS.flatMap(([k, n, u]) => k === 'zit' ? [[k, n, u]] : [[k + 'L', n + ' links', u], [k + 'R', n + ' rechts', u]])
 
-let morningAsk = null, S, tab = 'vandaag', openDate = null, msg = '', canStore = true, plan = []
+let live = null, painOpen = false, stap = 0, fresh = null, morningAsk = null, S, tab = 'vandaag', openDate = null, msg = '', canStore = true, plan = []
 
 // Opslag en back-upcode zijn onbetrouwbare invoer: alles wordt hier nagekeken.
 function load(raw) {
@@ -125,79 +159,116 @@ function draftFor(s) {
 }
 
 // ---------- kop
+const HEAD = { schema: () => ['Je schema', `${logs().length} van ${plan.length} trainingen gedaan.`], test: () => ['Test jezelf', 'Zie zwart op wit of je vooruitgaat.'], verslag: () => ['Verslag', 'Wat je lichaam nodig heeft en waarom.'], instellingen: () => ['Je profiel', 'Wijzigingen passen je schema meteen aan.'] }
 function hero() {
   const p = S.profile, left = Plan.diff(today(), p.depart), total = Math.max(1, Plan.diff(p.start, p.depart)), done = logs().length
   const hi = p.name ? esc(p.name) + ', ' : ''
-  $('#title').innerHTML = !S.ready ? 'Klaar voor de sneeuw' : left > 0 ? `${hi}nog ${left} ${left === 1 ? 'dag' : 'dagen'}` : left > -p.skiDays ? `${hi}geniet van de sneeuw` : `${hi}welkom terug`
+  $('#title').innerHTML = !S.ready ? 'Klaar voor de sneeuw' : left > 0 ? `${hi}${hi ? 'nog' : 'Nog'} ${left} ${left === 1 ? 'dag' : 'dagen'}` : left > -p.skiDays ? `${hi}${hi ? 'geniet' : 'Geniet'} van de sneeuw` : `${hi}${hi ? 'welkom' : 'Welkom'} terug`
   $('#sub').textContent = !S.ready ? 'Stel je profiel in en krijg een schema tot je vertrekt.' : left > 0 ? `Je vertrekt op ${day(p.depart)}. ${done} van ${plan.length} trainingen gedaan.` : `${done} trainingen gedaan voor je vertrok.`
+  if (S.ready && HEAD[tab]) [$('#title').textContent, $('#sub').textContent] = HEAD[tab]()
   const path = $('#piste'), L = path.getTotalLength(), pt = f => path.getPointAtLength(L * Math.min(1, Math.max(0, f)))
-  $('#flags').innerHTML = S.ready ? plan.map((s, i) => { const q = pt((Plan.diff(p.start, s.date) + .5) / total), x = q.x + (i % 2 ? 16 : -16), on = S.logs[s.date]; return `<path d="M${x} ${q.y + 4}v-22" stroke="#10282d" stroke-width="2"/><path d="M${x + 1} ${q.y - 18}l13 5-13 5Z" fill="${on ? '#d3261c' : '#fff'}" stroke="${on ? '#d3261c' : '#10282d'}" stroke-width="1.2"/>` }).join('') : ''
+  $('#flags').innerHTML = S.ready ? plan.map((s, i) => { const q = pt((Plan.diff(p.start, s.date) + .5) / total), x = q.x + (i % 2 ? 1 : -1) * (s.date === today() ? 34 : 16), on = S.logs[s.date]; return `<g${s.date === fresh ? ' class="vlag"' : ''}><path d="M${x} ${q.y + 4}v-22" stroke="#10282d" stroke-width="2"/><path d="M${x + 1} ${q.y - 18}l13 5-13 5Z" fill="${on ? '#d3261c' : '#fff'}" stroke="${on ? '#d3261c' : '#10282d'}" stroke-width="1.2"/></g>` }).join('') : ''
   const q = pt(S.ready ? 1 - left / total : 0); $('#skier').setAttribute('transform', `translate(${q.x} ${q.y})`)
 }
 
 // ---------- vandaag
+const ic = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
+const I = { vlag: '<path d="M6 21V4M6 4l12 4-12 5"/>', kalender: '<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/>', klok: '<circle cx="12" cy="14" r="7"/><path d="M12 14v-4M10 3h4"/>', boek: '<path d="M12 6v14M12 6C9 4 6 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z"/>', mens: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', verder: '<path d="m9 5 7 7-7 7"/>', terug: '<path d="m15 5-7 7 7 7"/>', sluit: '<path d="M5 5l14 14M19 5 5 19"/>', vink: '<path d="m5 13 5 5L19 7" fill="none"/>' }
 const btn = (a, v, t, on) => `<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}">${t}</button>`
-function mobility() { return `<details><summary>Mobiliteit, 6 minuten, mag elke dag</summary><ul>${Plan.MOB.map(m => `<li><b>${m[0]}.</b> ${m[1]}</li>`).join('')}</ul></details>` }
+const mobility = () => `<details><summary>Mobiliteit, 6 minuten, mag elke dag</summary><ul>${Plan.MOB.map(m => `<li><b>${m[0]}.</b> ${m[1]}</li>`).join('')}</ul></details>`
+const current = () => { const t = today(); return plan.find(x => x.date === openDate) || plan.find(x => x.date === t) || plan.find(x => x.date > t) }
+const build = s => { const d = draftFor(s); return Plan.session(S.profile, s, logs(), { ...d, now: nowPains() }) }
+const steps = (w, d) => w.cardio ? ['cardio', 'klaar'] : [...(d.mode === 'vol' ? ['warm'] : []), ...w.items, 'klaar']
+const left = (x, d) => x.sets - (d.done[x.id] | 0) > 0
+// Verder waar je zat: de eerste oefening die nog niet af is.
+const resume = (st, d) => { if (!st.some(x => x.id && d.done[x.id])) return 0; const i = st.findIndex(x => x.id && left(x, d)); return i < 0 ? st.length - 1 : i }
 
 function vToday() {
-  const p = S.profile, t = today(), left = Plan.diff(t, p.depart)
-  if (left <= 0) return left > -p.skiDays ? `<section><h2>Op skireis</h2>${TRIP}</section><section>${mobility()}</section>` : `<section><h2>De reis zit erop</h2><p>Nieuwe reis gepland? Zet een nieuwe vertrekdatum en start een nieuw schema.</p><button class="go" data-a="tab" data-v="instellingen">Naar je profiel</button></section>`
-  const s = plan.find(x => x.date === openDate) || plan.find(x => x.date === t) || plan.find(x => x.date > t)
+  if (live != null) { const h = vLive(); if (h) return h; live = null; document.body.className = 'vandaag' }
+  const p = S.profile, t = today(), togo = Plan.diff(t, p.depart)
+  if (togo <= 0) return togo > -p.skiDays ? `<section><h2>Op skireis</h2>${TRIP}</section><section>${mobility()}</section>` : `<section><h2>De reis zit erop</h2><p>Nieuwe reis gepland? Zet een nieuwe vertrekdatum en start een nieuw schema.</p><button class="go" data-a="tab" data-v="instellingen">Naar je profiel</button></section>`
+  const s = current()
   let h = ''
   const adv = Plan.advice(p, logs(), nowPains())
   if (adv) h += `<p class="note${p.kneeFlag || /erge of terug/.test(adv) ? ' warn' : ''}">${adv}</p>`
   const y = Object.entries(S.logs).sort((a, b) => a[1].at < b[1].at ? 1 : -1)[0]
-  if (y && !y[1].morning) { const ago = Plan.diff(y[1].at.slice(0, 10), t); if (ago > 0 && ago <= 3) h += `<div class="note"><p><b>Hoe voelt je lichaam na je vorige training?</b> Gewone spierpijn telt niet.</p>${morningAsk ? `<p>Waar is de pijn erger dan ervoor?</p><div class="seg" role="group" aria-label="Waar is het erger">${Object.entries(Plan.PLACES).map(([k, t]) => btn('worse', k, t, morningAsk.includes(k))).join('')}</div><button data-a="morning" data-v="erger" style="margin-top:12px"${morningAsk.length ? '' : ' disabled'}>Opslaan</button>` : '<div class="row"><button data-a="morning" data-v="ok">Zoals ervoor</button><button data-a="worse">Erger dan ervoor</button></div>'}</div>` }
+  if (y && !y[1].morning) { const ago = Plan.diff(y[1].at.slice(0, 10), t); if (ago > 0 && ago <= 3) h += `<div class="note"><p><b>Hoe voelt je lichaam na je vorige training?</b> Gewone spierpijn telt niet.</p>${morningAsk ? `<p>Waar is de pijn erger dan ervoor?</p><div class="chips" role="group" aria-label="Waar is het erger">${Object.entries(Plan.PLACES).map(([k, t]) => btn('worse', k, t, morningAsk.includes(k))).join('')}</div><button data-a="morning" data-v="erger" style="margin-top:12px"${morningAsk.length ? '' : ' disabled'}>Opslaan</button>` : '<div class="row" style="gap:8px"><button data-a="morning" data-v="ok">Zoals ervoor</button><button data-a="worse">Erger dan ervoor</button></div>'}</div>` }
   if (!s) return h + `<section><h2>Rust</h2><p>Er staan geen trainingen meer op je schema. Pak je koffer en slaap goed.</p>${mobility()}</section>`
-  if (s.date !== t) h += `<p class="note">${s.date > t ? `Vandaag is een rustdag. Je volgende training is ${day(s.date)}. Heb je nu zin? Dan mag je ze gerust vandaag doen.` : `Dit is de training van ${day(s.date)}.`}</p>`
-  if (!S.logs[s.date] && s.type !== 'conditie' && logs().some(l => l.type !== 'conditie' && Plan.diff(l.at.slice(0, 10), t) <= 1)) h += '<p class="note">Je trainde vandaag of gisteren al zwaar. Je spieren groeien van rust, dus wacht liever tot morgen.</p>'
-  if (!S.logs[s.date]) h += `<div class="note"><p><b>Heb je nu ergens pijn?</b> Duid aan waar. Je training past zich meteen aan.</p>${picker('nu', nowPains())}</div>`
+  if (openDate && openDate !== t) h += `<button class="link" data-a="tab" data-v="schema">${ic(I.terug)}Terug naar je schema</button>`
   return h + `<section>${workout(s)}</section><section>${mobility()}</section>`
 }
 
 // Pijn aanduiden: eerst de plek, dan per plek een score. w = 'nu' (voor de training) of 'na'.
-const picker = (w, o) => `<div class="seg" role="group" aria-label="Waar heb je pijn">${Object.entries(Plan.PLACES).map(([k, t]) => `<button data-a="pain" data-w="${w}" data-v="${k}" aria-pressed="${!!o[k]}">${t}</button>`).join('')}</div>${Object.entries(o).map(([k, v]) => `<label for="${w}-${k}" style="display:block;margin-top:12px"><span>${Plan.PLACES[k]}: <output id="${w}-${k}-o">${v}</output> op 10</span><input type="range" class="ps" data-w="${w}" data-v="${k}" id="${w}-${k}" min="1" max="10" value="${v}"></label>`).join('')}`
+const picker = (w, o) => `<div class="chips" role="group" aria-label="Waar heb je pijn">${Object.entries(Plan.PLACES).map(([k, t]) => `<button data-a="pain" data-w="${w}" data-v="${k}" aria-pressed="${!!o[k]}">${t}</button>`).join('')}</div>${Object.entries(o).map(([k, v]) => `<label for="${w}-${k}" style="display:block;margin-top:12px"><span>${Plan.PLACES[k]}: <output id="${w}-${k}-o">${v}</output> op 10</span><input type="range" class="ps" data-w="${w}" data-v="${k}" id="${w}-${k}" min="1" max="10" value="${v}"></label>`).join('')}`
 const painList = o => Object.entries(o).map(([k, v]) => `${Plan.PLACES[k].toLowerCase()} ${v} op 10`).join(', ') || 'geen pijn'
 const fxNote = fx => fx.length ? `<div class="note"><p><b>Aangepast aan je pijn</b></p><ul>${fx.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''
+const painAsk = () => { const o = nowPains(), on = painOpen || Object.keys(o).length > 0; return `<div id="pijn"><div class="ask"><span>Heb je nu ergens pijn?</span><div class="seg" role="group" aria-label="Heb je nu ergens pijn">${btn('hurt', '', 'Nee', !on)}${btn('hurt', 'ja', 'Ja', on)}</div></div>${on ? `<p class="hint" style="margin:8px 0 0">Duid aan waar. Je training past zich meteen aan.</p>${picker('nu', o)}` : ''}</div>` }
 
 function workout(s) {
-  const p = S.profile, log = S.logs[s.date], head = `<h2>${Plan.TYPES[s.type].n}</h2>`
-  if (log) return head + `<p><b>Gedaan.</b> Zwaarte ${log.rpe} op 10, ${painList(log.pains)}.</p><p>${log.pain >= 6 ? 'Rust tot de pijn weg is en laat ernaar kijken als ze blijft.' : log.pain >= 3 ? 'Let morgenvroeg op: de pijn moet dan weer op het gewone niveau zijn.' : 'Mooi. Eet iets met eiwitten en ga op tijd slapen.'}</p><button class="link" data-a="undo" data-v="${s.date}">Toch niet gedaan, wissen</button>`
-  const d = draftFor(s), w = Plan.session(p, s, logs(), { ...d, now: nowPains() })
-  if (w.rest) return `<h2>Rust vandaag</h2>${fxNote(w.fx)}<p>Je hebt op te veel plekken erge pijn om goed te trainen. Rust en laat ernaar kijken als het niet betert.</p>`
-  let h = `<h2>${w.name}</h2>` + `<p>${Plan.PHASES[s.phase]}, ongeveer ${w.minutes} minuten.</p>`
+  const t = today(), log = S.logs[s.date]
+  if (log) { const next = plan.find(x => x.date > s.date && x.date >= t && !S.logs[x.date]); return `<h2>${Plan.TYPES[s.type].n} is gedaan</h2><p class="meta">Zwaarte ${log.rpe} op 10, ${painList(log.pains)}.</p><p>${log.pain >= 6 ? 'Rust tot de pijn weg is en laat ernaar kijken als ze blijft.' : log.pain >= 3 ? 'Let morgenvroeg op: de pijn moet dan weer op het gewone niveau zijn.' : 'Mooi. Eet iets met eiwitten en ga op tijd slapen.'}</p>${next ? `<p class="note"><b>Volgende training:</b> ${day(next.date)}.</p>` : ''}<button class="link" data-a="undo" data-v="${s.date}">Toch niet gedaan, wissen</button>` }
+  const d = draftFor(s), w = build(s), st = steps(w, d), busy = Object.values(d.done).some(Boolean)
+  const when = s.date > t ? `<p>Vandaag is een rustdag. Dit is je training van ${day(s.date)}. Heb je nu zin? Dan mag ze ook vandaag.</p>` : s.date < t ? `<p>Dit is je training van ${day(s.date)}.</p>` : ''
+  const tired = s.type !== 'conditie' && logs().some(l => l.type !== 'conditie' && Plan.diff(l.at.slice(0, 10), t) <= 1) ? '<p class="note">Je trainde vandaag of gisteren al zwaar. Je spieren groeien van rust, dus wacht liever tot morgen.</p>' : ''
+  if (w.rest) return `<h2>Rust vandaag</h2><p>Je hebt op te veel plekken erge pijn om goed te trainen. Rust en laat ernaar kijken als het niet betert.</p>${painAsk()}${fxNote(w.fx)}`
+  let h = `<h2>${w.name}</h2><p class="meta">${Plan.PHASES[s.phase]}, ongeveer ${w.minutes} minuten${w.cardio ? '' : `, ${w.items.length} oefeningen`}.</p>${when}${tired}`
+  if (!w.cardio) h += `<div class="seg" role="group" aria-label="Lengte">${btn('mode', 'vol', 'Volledig', d.mode === 'vol')}${btn('mode', 'tien', '10 min', d.mode === 'tien')}${btn('mode', 'vijf', '5 min', d.mode === 'vijf')}</div><div class="seg" role="group" aria-label="Plaats">${btn('place', 'thuis', 'Thuis', d.place === 'thuis')}${btn('place', 'gym', 'Fitness', d.place === 'gym')}</div>`
+  h += `${painAsk()}<button class="go" data-a="start">${busy ? 'Ga verder' : 'Start training'}</button>`
+  if (!w.cardio) h += `<p class="hint" style="margin:12px 0 0">${d.mode !== 'vol' ? 'Eén set van elk. Smaakt het naar meer, kies dan Volledig.' : d.place === 'gym' ? 'Enige opdracht nu: tas pakken en vertrekken. De rest volgt vanzelf.' : 'Geen zin? Kies 5 min. Daarna mag je stoppen.'}</p>`
+  h += `<button class="link" data-a="start" data-v="${st.length - 1}" style="margin-bottom:14px">Al gedaan? Meteen opslaan</button>`
   if (w.why) h += `<p class="note">${w.why}</p>`
   h += fxNote(w.fx)
-  if (w.cardio) return h + `<p class="note"><b>${w.minutes} minuten rustig bewegen.</b> ${w.text}</p><button data-a="clock" data-v="${w.minutes * 60}" data-n="Rustig bewegen">Start de klok</button>${finish(d, w)}`
-  h += `<div class="row" style="margin-bottom:10px"><div class="seg" role="group" aria-label="Lengte">${btn('mode', 'vol', 'Volledig', d.mode === 'vol')}${btn('mode', 'tien', '10 minuten', d.mode === 'tien')}${btn('mode', 'vijf', '5 minuten', d.mode === 'vijf')}</div><div class="seg" role="group" aria-label="Plaats">${btn('place', 'thuis', 'Thuis', d.place === 'thuis')}${btn('place', 'gym', 'Fitness', d.place === 'gym')}</div></div>`
-  h += d.mode === 'vol' ? `<p>${d.place === 'gym' ? 'Enige opdracht nu: tas pakken en vertrekken. De rest volgt vanzelf.' : 'Geen zin? Kies 5 minuten. Daarna mag je stoppen.'}</p>` : `<p>Eén set van elk. Smaakt het naar meer, kies dan Volledig. Wat je al aanvinkte blijft staan.</p>`
-  if (d.mode === 'vol') h += `<details><summary>Opwarming, 5 minuten</summary><ul>${Plan.WARM.map(x => `<li>${x}</li>`).join('')}</ul></details>`
-  h += `<p><b>${w.reserve}</b> Train je met gewicht en gaat alles vlot? Neem de volgende keer iets meer. Pijn boven 5 op 10? Stop met die oefening.</p>`
-  h += w.items.map(x => { const n = d.done[x.id] | 0; return `<div class="ex"><div><h3>${x.n}</h3><p class="dose">${x.sets} ${x.sets === 1 ? 'set' : 'sets'} van ${x.text}</p><p>${x.how}</p></div><div class="sets">${Array.from({ length: x.sets }, (_, i) => `<button data-a="set" data-v="${x.id}" data-i="${i}" data-r="${x.rest}" aria-pressed="${i < n}" aria-label="${x.n}, set ${i + 1}">${i + 1}</button>`).join('')}</div><div class="row">${x.sec ? `<button class="link" data-a="clock" data-v="${x.sec}" data-n="${x.n}">Klok ${x.sec} sec</button>` : ''}${x.more ? `<button class="link" data-a="swap" data-v="${x.i}">Andere oefening</button>` : ''}<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.q + ' form')}">Zoek filmpje</a>${x.need === 'gewicht' || x.need === 'gym' && x.slot !== 'motor' ? `<label for="kg-${x.id}" class="kg"><span>Gewicht (kg)</span><input type="number" inputmode="decimal" step="0.5" min="0" max="500" id="kg-${x.id}" value="${S.kg[x.id] ?? ''}"></label>` : ''}</div></div>` }).join('')
-  return h + finish(d)
+  if (w.cardio) return h + `<p>${w.text}</p>`
+  return h + `<h3>Wat je gaat doen</h3><ul class="list">${st.map((x, i) => x.id ? `<li><button data-a="start" data-v="${i}"><span><b>${x.n}</b><small>${x.sets} ${x.sets === 1 ? 'set' : 'sets'} van ${x.text}</small></span>${left(x, d) ? ic(I.verder) : `<em>Klaar</em>`}</button></li>` : '').join('')}</ul>`
 }
-const finish = (d, w) => `<div class="note" style="margin-top:20px"><h3>Klaar?</h3><div class="grid" style="margin:10px 0">${w ? `<label for="lop"><span>Hoeveel minuten liep je? (0 als je iets anders deed)</span><input type="number" inputmode="numeric" id="lop" min="0" max="300" value="${d.run ?? w.run}"></label>` : ''}<label for="rpe"><span>Hoe zwaar was het? <output id="rpeo">${d.rpe}</output> op 10</span><input type="range" id="rpe" min="1" max="10" value="${d.rpe}"></label></div><p><b>Had je pijn tijdens of na de training?</b> Duid aan waar. Niets aanduiden betekent geen pijn.</p>${picker('na', d.pains || nowPains())}<div style="height:16px"></div><button class="go" data-a="finish">Training opslaan</button></div>`
+
+// ---------- training, een oefening per scherm
+const RPE = n => n <= 3 ? 'licht' : n <= 6 ? 'stevig' : n <= 8 ? 'zwaar' : 'heel zwaar'
+function vLive() {
+  const s = current(); if (!s || S.logs[s.date]) return ''
+  const d = draftFor(s), w = build(s); if (w.rest) return ''
+  const st = steps(w, d); live = Math.min(live, st.length - 1)
+  const x = st[live], next = st[live + 1], n = d.done[x.id] | 0, open = x.id && n < x.sets
+  const verder = next === 'klaar' ? 'Afronden' : next?.n ? `Volgende: ${next.n}` : ''
+  let h = `<div class="lh"><button data-a="quit" aria-label="Terug naar het overzicht">${ic(I.sluit)}</button><div class="prog" aria-hidden="true">${st.map((_, i) => `<i class="${i < live ? 'd' : i === live ? 'n' : ''}"></i>`).join('')}</div><span aria-label="Stap ${live + 1} van ${st.length}">${live + 1}/${st.length}</span></div><section>`
+  let go = `<button class="go" id="go" data-a="step" data-v="${live + 1}">${verder}</button>`
+  if (x === 'warm') h += `<h2 tabindex="-1">Opwarming</h2><p class="dose">Ongeveer 5 minuten</p><ul class="stap">${Plan.WARM.map(t => `<li>${t}</li>`).join('')}</ul>`
+  else if (x === 'cardio') h += `<h2 tabindex="-1">Rustig bewegen</h2><p class="dose">${w.minutes} minuten</p><p>${w.text}</p><button data-a="clock" data-v="${w.minutes * 60}" data-n="Rustig bewegen">Start de klok</button>`
+  else if (x === 'klaar') {
+    go = '<button class="go" id="go" data-a="finish">Training opslaan</button>'
+    h += `<h2 tabindex="-1">Hoe ging het?</h2>${w.cardio ? `<label for="lop" style="display:block;margin:16px 0"><span>Hoeveel minuten liep je? (0 als je iets anders deed)</span><input type="number" inputmode="numeric" id="lop" min="0" max="300" value="${d.run ?? w.run}"></label>` : ''}<label for="rpe" style="display:block;margin:16px 0 22px"><span>Hoe zwaar was het? <output id="rpeo">${d.rpe} op 10, ${RPE(d.rpe)}</output></span><input type="range" id="rpe" min="1" max="10" value="${d.rpe}"></label><p><b>Had je pijn tijdens of na de training?</b> Duid aan waar. Niets aanduiden betekent geen pijn.</p>${picker('na', d.pains || nowPains())}`
+  } else {
+    const kg = x.need === 'gewicht' || x.need === 'gym' && x.slot !== 'motor'
+    h += `<h2 tabindex="-1">${x.n}</h2><p class="dose">${x.sets} ${x.sets === 1 ? 'set' : 'sets'} van ${x.text}</p><p>${x.how}</p>
+<div class="sets" role="group" aria-label="Sets">${Array.from({ length: x.sets }, (_, i) => `<button data-a="set" data-v="${x.id}" data-i="${i}" data-r="${i === x.sets - 1 && next === 'klaar' ? 0 : x.rest}" aria-pressed="${i < n}" aria-label="Set ${i + 1}"${i === n ? ' class="volg"' : ''}>${i < n ? ic(I.vink) : i + 1}</button>`).join('')}</div>
+${x.sec ? `<button data-a="clock" data-v="${x.sec}" data-n="${x.n}" style="margin-bottom:16px">Start klok, ${x.sec} sec</button>` : ''}${kg ? `<label for="kg-${x.id}" class="kg"><span>Gewicht (kg)</span><input type="number" inputmode="decimal" step="0.5" min="0" max="500" id="kg-${x.id}" value="${S.kg[x.id] ?? ''}"></label>` : ''}
+<p class="hint">${w.reserve}${kg ? ' Gaat alles vlot? Neem de volgende keer iets meer.' : ''} Pijn boven 5 op 10? Stop met die oefening.</p>
+<div class="row"><a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.q + ' form')}">Zoek filmpje</a>${x.more ? `<button class="link" data-a="swap" data-v="${x.i}">Andere oefening</button>` : ''}<button class="link" data-a="hurt" data-v="ja">Ik heb pijn</button>${open ? `<button class="link" data-a="step" data-v="${live + 1}">Overslaan</button>` : ''}</div>`
+    if (open) go = `<button class="go" id="go" data-a="set" data-v="${x.id}" data-i="${n}" data-r="${n === x.sets - 1 && next === 'klaar' ? 0 : x.rest}">Set ${n + 1} klaar</button>`
+  }
+  return h + `</section><div class="foot"><div class="wrap">${live ? `<button class="terug" data-a="step" data-v="${live - 1}" aria-label="Vorige stap">${ic(I.terug)}</button>` : ''}${go}</div></div>`
+}
 
 // ---------- schema
 function vPlan() {
   const t = today(), p = S.profile
-  let h = `<section><h2>Je schema</h2>`
+  let h = '<section>'
   if (!plan.length) return h + '<p>Er valt geen trainingsdag tussen nu en je vertrek. Pas je datum of trainingsdagen aan.</p></section>'
   const next = plan.find(s => s.date >= t && !S.logs[s.date])
-  if (next) h += `<p class="note"><b>Jouw afspraak met jezelf:</b> als het ${WL[Plan.parse(next.date).getDay()]} ${esc(p.hour)} is, ${p.place === 'gym' ? 'dan neem ik mijn tas en vertrek ik naar de fitness. Een halfuur niet vertrokken? Dan doe ik thuis de 5 minuten.' : 'dan leg ik mijn mat klaar en doe ik minstens 5 minuten.'} Zet er een alarm op in je gsm, want deze app kan geen meldingen sturen.</p>`
   if (next) { const fx = Plan.effects(p, logs(), nowPains(), next.date); if (fx.length) h += fxNote(fx) + '<p>Zo ziet het er nu uit. Per training zonder pijn op die plek komt er een stap terug bij.</p>' }
-  h += `<p>Een training gemist? Schuif niets door en ga verder met de volgende.</p>`
   Plan.PHASES.forEach((n, i) => {
     const l = plan.filter(s => s.phase === i); if (!l.length) return
-    h += `<h3>${n}</h3><p>${['Techniek leren en je lichaam laten wennen.', 'Meer werk en iets moeilijkere oefeningen.', 'De zwaarste periode, met de meest skigerichte oefeningen.', 'Veel minder werk zodat je uitgerust vertrekt.'][i]}</p><ul class="plan">${l.map(s => `<li><button data-a="open" data-v="${s.date}" class="${s.date === t ? 'nu' : ''}"><span>${day(s.date, { weekday: 'short', day: 'numeric', month: 'short' })}</span><span>${S.logs[s.date] || s !== next ? Plan.TYPES[s.type].n : Plan.session(p, s, logs(), { now: nowPains() }).name}</span>${S.logs[s.date] ? '<span class="ok">Gedaan</span>' : `<i>${s.date < t ? 'Overgeslagen' : s.date === t ? 'Vandaag' : ''}</i>`}</button></li>`).join('')}</ul>`
+    h += `<h3>${n}</h3><p>${['Techniek leren en je lichaam laten wennen.', 'Meer werk en iets moeilijkere oefeningen.', 'De zwaarste periode, met de meest skigerichte oefeningen.', 'Veel minder werk zodat je uitgerust vertrekt.'][i]}</p><ul class="list">${l.map(s => { const ok = S.logs[s.date], nu = s.date === t; return `<li><button data-a="open" data-v="${s.date}"${nu ? ' class="nu"' : ''}${s === next ? ' id="next"' : ''}><span class="dag">${Plan.parse(s.date).getDate()}<small>${day(s.date, { month: 'short' })}</small></span><span><b>${ok || s !== next ? Plan.TYPES[s.type].n : Plan.session(p, s, logs(), { now: nowPains() }).name}</b><small>${WL[Plan.parse(s.date).getDay()]}${nu ? ', vandaag' : ''}</small></span>${ok ? `<em>Gedaan</em>${ic(I.vlag).replace('"ic"', '"ic ok"')}` : `${s.date < t ? '<em>Overgeslagen</em>' : ''}${ic(I.verder)}`}</button></li>` }).join('')}</ul>`
   })
+  h += `<p>Een training gemist? Schuif niets door en ga verder met de volgende.</p>`
+  if (next) h += `<p class="note"><b>Jouw afspraak met jezelf:</b> als het ${WL[Plan.parse(next.date).getDay()]} ${esc(p.hour)} is, ${p.place === 'gym' ? 'dan neem ik mijn tas en vertrek ik naar de fitness. Een halfuur niet vertrokken? Dan doe ik thuis de 5 minuten.' : 'dan leg ik mijn mat klaar en doe ik minstens 5 minuten.'} Zet er een alarm op in je gsm, want deze app kan geen meldingen sturen.</p>`
   return h + '</section>'
 }
 
 // ---------- test
 function vTest() {
   const T = S.tests, a = T[0], b = T[T.length - 1]
-  let h = `<section><h2>Test jezelf</h2><p>Doe dit in het begin en opnieuw in de week voor je laatste rustige dagen. Warm eerst op. Sla een test over als hij pijn doet.</p><div class="facts" style="margin-bottom:22px">${TESTS.map(([k, n, u, how]) => `<div><h3>${n}</h3><div><p>${how}</p><div class="grid">${FIELDS.filter(f => f[0].startsWith(k)).map(f => `<label for="t-${f[0]}"><span>${k === 'zit' ? 'Resultaat' : f[0].endsWith('L') ? 'Links' : 'Rechts'} (${u})</span><input type="number" inputmode="numeric" min="0" max="600" id="t-${f[0]}"></label>`).join('')}</div></div></div>`).join('')}</div><button class="go" data-a="test">Test opslaan</button></section>`
+  let h = `<section><p>Doe dit in het begin en opnieuw in de week voor je laatste rustige dagen. Warm eerst op. Sla een test over als hij pijn doet.</p><div class="facts" style="margin-bottom:22px">${TESTS.map(([k, n, u, how]) => `<div><h3>${n}</h3><div><p>${how}</p><div class="grid">${FIELDS.filter(f => f[0].startsWith(k)).map(f => `<label for="t-${f[0]}"><span>${k === 'zit' ? 'Resultaat' : f[0].endsWith('L') ? 'Links' : 'Rechts'} (${u})</span><input type="number" inputmode="numeric" min="0" max="600" id="t-${f[0]}"></label>`).join('')}</div></div></div>`).join('')}</div><button class="go" data-a="test">Test opslaan</button></section>`
   if (a) {
     h += `<section><h2>Je resultaten</h2><table><thead><tr><th>Test</th><th>${day(a.date, { day: 'numeric', month: 'short' })}</th>${T.length > 1 ? `<th>${day(b.date, { day: 'numeric', month: 'short' })}</th>` : ''}</tr></thead><tbody>${FIELDS.map(f => `<tr><td>${f[1]}</td><td>${a[f[0]] ?? '–'}</td>${T.length > 1 ? `<td><b>${b[f[0]] ?? '–'}</b></td>` : ''}</tr>`).join('')}</tbody></table>`
     const uneven = TESTS.slice(1).filter(([k]) => { const l = b[k + 'L'], r = b[k + 'R']; return l != null && r != null && Math.max(l, r) > 0 && Math.abs(l - r) / Math.max(l, r) > .15 })
@@ -234,13 +305,13 @@ const BODY = [
 ]
 const ZONES = [['Arm en schouder', 33.3], ['Been en knie', 30.8], ['Hoofd en gezicht', 20.2], ['Buik en rug', 13.9], ['Andere', 1.9]]
 const vReport = () => `<section><h2>Bouw remkracht, leer stil landen en vertrek uitgerust</h2><p>Dat zijn de drie dingen die je voor je vertrek het best aanpakt. In enkele weken word je merkbaar sterker en handiger, maar je kunt niet alles tegelijk opdrijven. Regelmaat telt meer dan één zware training.</p><p>Sterke spieren maken een val niet onschadelijk. Rijd dus ook in topvorm binnen je niveau.</p></section>
-<section><h2>Waar parkskiërs zich blesseren</h2><p>Aandeel per lichaamsdeel bij 3.173 skiërs die gewond raakten in snowparken in West-Canada tussen 2008 en 2018.</p>${ZONES.map((z, i) => `<div class="bar"><span>${z[0]}</span><div><b class="${i ? '' : 'top'}" style="width:${z[1] / 33.3 * 100}%">${String(z[1]).replace('.', ',')}%</b></div></div>`).join('')}<p>${src('https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1341265/full', 'Dickson, 2024')}. Dit zegt waar mensen zich blesseren, niet hoe groot je kans is.</p></section>
-<section><h2>Wat het onderzoek zegt en wat de app ermee doet</h2><div class="facts">${FACTS.map(f => `<div><strong>${f[0]}</strong><div><h3>${f[1]}</h3><p style="margin-top:6px">${f[2]}</p><p>${f[3]}</p></div></div>`).join('')}</div></section>
-<section><h2>Wat je lichaam nodig heeft bij skiën</h2><p>Van benen tot bord. Veel van dit onderzoek gaat over wedstrijdskiërs, dus zie het als richting en niet als exacte cijfers voor jou.</p><div class="facts body">${BODY.map(f => `<div><strong>${f[0]}</strong><div><h3>${f[1]}</h3><p style="margin-top:6px">${f[2]}</p><p>${f[3]}</p></div></div>`).join('')}</div></section>
-<section><h2>Zo ziet een week eruit</h2><ul><li><b>Beenkracht:</b> squat, heupstrekking en oefeningen op één been, voor stevige bochten.</li><li><b>Sprong en landing:</b> stil landen, balans, onderbenen en draaien, voor het park en oneffen sneeuw.</li><li><b>Skibenen:</b> lang en remmend werk plus intervallen, tegen brandende bovenbenen.</li><li><b>Rustige conditie:</b> lopen, fietsen of wandelen, zodat je dagen na elkaar kunt skiën. Kies vier dagen of meer om dit elke week te krijgen.</li><li><b>Core en schouder:</b> zitten in elke krachttraining van minstens 40 minuten. Er is bewust geen zwaar werk boven je hoofd.</li><li><b>Mobiliteit:</b> 6 minuten, vooral voor enkels, heupen en bovenrug.</li></ul><p>Hoogstens drie zware trainingen per week, met telkens een dag ertussen. Dat is mijn keuze voor een veilige opbouw, geen harde grens uit een studie.</p></section>
-<section><h2>Regel je materiaal voor je vertrekt</h2><ul><li><b>Helm:</b> dragers hadden in een analyse van 12 studies ongeveer 35% lagere kans op een hoofdletsel. ${src('https://www.cmaj.ca/content/182/4/333.abstract', 'CMAJ, 2010')}</li><li><b>Bindingen:</b> laat ze afstellen in een skiwinkel met je juiste gewicht, schoen en niveau. Ook correct afgestelde bindingen gaan niet altijd open: bij een zelftest lukte het in 54% van de pogingen bij mannen en 84% bij vrouwen niet. ${src('https://pubmed.ncbi.nlm.nih.gov/29276416/', 'Onderzoek naar bindingen')}</li><li><b>Schoenen:</b> pas ze thuis en trek ze een paar avonden aan.</li><li><b>Stokken:</b> kies polslussen die loskomen bij een val, tegen een skiduim.</li><li><b>Park:</b> een rugbeschermer en polsbescherming onder je handschoen zijn het overwegen waard.</li></ul></section>
-<section><h2>Tijdens de reis</h2>${TRIP}</section>
-<section><h2>Wat we niet zeker weten</h2><ul><li>Ik vond geen gelote studie die een voorbereiding van enkele weken test bij recreatieve skiërs. Dit programma combineert onderzoek uit verwante groepen met gewone trainingsregels.</li><li>Over slaap, hoogte en drinken bij recreatieve skiërs vond ik weinig bruikbaars. Genoeg slapen en drinken blijft gewoon verstandig.</li><li>Van de meeste studies las ik alleen de samenvatting, niet de volledige tekst.</li><li>De keuze van oefeningen, sets, testgrenzen en reistips is mijn vertaling naar de praktijk.</li></ul><p class="note"><b>Stop en zoek hulp</b> bij pijn op de borst, flauwvallen, een knie die zwelt, blokkeert of doorzakt, of tintelingen en krachtverlies in een arm of been. Deze app vervangt geen arts of kinesist.</p></section>`
+<details><summary><h2>Waar parkskiërs zich blesseren</h2></summary><p>Aandeel per lichaamsdeel bij 3.173 skiërs die gewond raakten in snowparken in West-Canada tussen 2008 en 2018.</p>${ZONES.map((z, i) => `<div class="bar"><span>${z[0]}</span><div><b class="${i ? '' : 'top'}" style="width:${z[1] / 33.3 * 100}%">${String(z[1]).replace('.', ',')}%</b></div></div>`).join('')}<p>${src('https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1341265/full', 'Dickson, 2024')}. Dit zegt waar mensen zich blesseren, niet hoe groot je kans is.</p></details>
+<details><summary><h2>Wat het onderzoek zegt en wat de app ermee doet</h2></summary><div class="facts">${FACTS.map(f => `<div><strong>${f[0]}</strong><div><h3>${f[1]}</h3><p style="margin-top:6px">${f[2]}</p><p>${f[3]}</p></div></div>`).join('')}</div></details>
+<details><summary><h2>Wat je lichaam nodig heeft bij skiën</h2></summary><p>Van benen tot bord. Veel van dit onderzoek gaat over wedstrijdskiërs, dus zie het als richting en niet als exacte cijfers voor jou.</p><div class="facts body">${BODY.map(f => `<div><strong>${f[0]}</strong><div><h3>${f[1]}</h3><p style="margin-top:6px">${f[2]}</p><p>${f[3]}</p></div></div>`).join('')}</div></details>
+<details><summary><h2>Zo ziet een week eruit</h2></summary><ul><li><b>Beenkracht:</b> squat, heupstrekking en oefeningen op één been, voor stevige bochten.</li><li><b>Sprong en landing:</b> stil landen, balans, onderbenen en draaien, voor het park en oneffen sneeuw.</li><li><b>Skibenen:</b> lang en remmend werk plus intervallen, tegen brandende bovenbenen.</li><li><b>Rustige conditie:</b> lopen, fietsen of wandelen, zodat je dagen na elkaar kunt skiën. Kies vier dagen of meer om dit elke week te krijgen.</li><li><b>Core en schouder:</b> zitten in elke krachttraining van minstens 40 minuten. Er is bewust geen zwaar werk boven je hoofd.</li><li><b>Mobiliteit:</b> 6 minuten, vooral voor enkels, heupen en bovenrug.</li></ul><p>Hoogstens drie zware trainingen per week, met telkens een dag ertussen. Dat is mijn keuze voor een veilige opbouw, geen harde grens uit een studie.</p></details>
+<details><summary><h2>Regel je materiaal voor je vertrekt</h2></summary><ul><li><b>Helm:</b> dragers hadden in een analyse van 12 studies ongeveer 35% lagere kans op een hoofdletsel. ${src('https://www.cmaj.ca/content/182/4/333.abstract', 'CMAJ, 2010')}</li><li><b>Bindingen:</b> laat ze afstellen in een skiwinkel met je juiste gewicht, schoen en niveau. Ook correct afgestelde bindingen gaan niet altijd open: bij een zelftest lukte het in 54% van de pogingen bij mannen en 84% bij vrouwen niet. ${src('https://pubmed.ncbi.nlm.nih.gov/29276416/', 'Onderzoek naar bindingen')}</li><li><b>Schoenen:</b> pas ze thuis en trek ze een paar avonden aan.</li><li><b>Stokken:</b> kies polslussen die loskomen bij een val, tegen een skiduim.</li><li><b>Park:</b> een rugbeschermer en polsbescherming onder je handschoen zijn het overwegen waard.</li></ul></details>
+<details><summary><h2>Tijdens de reis</h2>${TRIP}</details>
+<details><summary><h2>Wat we niet zeker weten</h2></summary><ul><li>Ik vond geen gelote studie die een voorbereiding van enkele weken test bij recreatieve skiërs. Dit programma combineert onderzoek uit verwante groepen met gewone trainingsregels.</li><li>Over slaap, hoogte en drinken bij recreatieve skiërs vond ik weinig bruikbaars. Genoeg slapen en drinken blijft gewoon verstandig.</li><li>Van de meeste studies las ik alleen de samenvatting, niet de volledige tekst.</li><li>De keuze van oefeningen, sets, testgrenzen en reistips is mijn vertaling naar de praktijk.</li></ul><p class="note"><b>Stop en zoek hulp</b> bij pijn op de borst, flauwvallen, een knie die zwelt, blokkeert of doorzakt, of tintelingen en krachtverlies in een arm of been. Deze app vervangt geen arts of kinesist.</p></details>`
 
 // ---------- instellingen
 const opt = (id, v, list) => `<select id="${id}">${list.map(([k, t]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>`
@@ -248,15 +319,15 @@ const chk = (id, on, t) => `<label class="chk" for="${id}"><input type="checkbox
 // Safari en de app op het beginscherm delen hun opslag niet, dus eerst installeren en dan pas invullen.
 const installTip = () => /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone && location.hostname.endsWith('.github.io') ? `<div class="note"><p><b>Zet Skiklaar eerst op je beginscherm.</b> Tik in Safari op Deel en kies "Zet op beginscherm". Open daarna het nieuwe icoon en vul daar je profiel in.</p>${S.ready ? '<p>Heb je hier al gegevens? Kopieer onderaan je back-upcode en plak ze in de app.</p>' : ''}</div>` : ''
 function vSet() {
-  const p = S.profile
-  return `${installTip()}<section><h2>${S.ready ? 'Je profiel' : 'Jouw profiel'}</h2>${S.ready ? '<p>Wijzigingen passen je schema meteen aan. Wat je al deed blijft bewaard.</p>' : ''}<form id="form">
-<fieldset><legend>Je reis</legend><div class="grid"><label for="f-name"><span>Voornaam</span><input type="text" id="f-name" maxlength="30" value="${esc(p.name)}" autocomplete="given-name"></label><label for="f-depart"><span>Vertrekdatum</span><input type="date" id="f-depart" value="${p.depart}" min="${today()}"></label><label for="f-skiDays"><span>Aantal skidagen</span><input type="number" inputmode="numeric" id="f-skiDays" min="1" max="60" value="${p.skiDays}"></label><label for="f-park"><span>Park tegenover piste: <output id="parko">${p.park}</output>% park</span><input type="range" id="f-park" min="0" max="100" step="10" value="${p.park}"></label></div></fieldset>
-<fieldset><legend>Je niveau</legend><div class="grid"><label for="f-exp"><span>Ervaring met krachttraining</span>${opt('f-exp', p.exp, [[0, 'Geen of heel weinig'], [1, 'Af en toe'], [2, 'Al maanden elke week']])}<small>Twijfel je? Kies de lagere.</small></label><label for="f-run"><span>Langste loopje, laatste 30 dagen (min)</span><input type="number" inputmode="numeric" id="f-run" min="0" max="120" value="${p.run}"></label><label for="f-age"><span>Leeftijd (mag leeg)</span><input type="number" inputmode="numeric" id="f-age" min="8" max="99" value="${p.age}"><small id="agetip">${ageTip(p.age)}</small></label></div></fieldset>
-<fieldset><legend>Wanneer en waar</legend><span class="lab">Trainingsdagen</span><div class="days">${[1, 2, 3, 4, 5, 6, 0].map(d => `<label for="d-${d}"><input type="checkbox" id="d-${d}" aria-label="${WL[d]}"${p.days.includes(d) ? ' checked' : ''}><b>${WD[d]}</b></label>`).join('')}</div><p style="margin:8px 0 16px;color:var(--soft)">Aanrader: 3 tot 4 dagen, niet allemaal na elkaar.</p><div class="grid"><label for="f-hour"><span>Vast uur</span><input type="time" id="f-hour" value="${p.hour}"></label><label for="f-min"><span>Tijd per training</span>${opt('f-min', p.min, [[20, '20 minuten'], [30, '30 minuten'], [40, '40 minuten'], [50, '50 minuten'], [60, '60 minuten'], [75, '75 minuten']])}<small>Vanaf 30 minuten komt alles aan bod.</small></label><label for="f-place"><span>Waar meestal?</span>${opt('f-place', p.place, [['thuis', 'Thuis'], ['gym', 'Fitness']])}<small>Je kunt per training wisselen.</small></label></div><div style="margin-top:10px">${chk('g-band', p.gear.includes('band'), 'Ik heb thuis een elastische band')}${chk('g-gewicht', p.gear.includes('gewicht'), 'Ik heb thuis dumbbells of een kettlebell')}</div></fieldset>
-<fieldset><legend>Pijn en zwakke plekken</legend><div class="grid">${Object.entries(Plan.AREAS).map(([k, n]) => `<label for="p-${k}"><span>${n}</span>${opt('p-' + k, p.pain[k], [[0, 'Geen klachten'], [1, 'Soms pijn of zwak'], [2, 'Vaak pijn']])}</label>`).join('')}</div><div style="margin-top:10px">${chk('f-kneeFlag', p.kneeFlag, 'Mijn knie zwelt, blokkeert of zakt soms door')}${chk('f-shoulderFlag', p.shoulderFlag, 'Mijn schouder schoot ooit uit de kom')}</div><p>Dit is je vaste startpunt. Pijn van de dag geef je in bij Vandaag, voor en na je training.</p><p style="color:var(--soft)">Je gegevens blijven in deze browser. Niemand anders ziet ze.</p></fieldset>
-${S.ready ? '' : '<button class="go" type="submit">Maak mijn schema</button>'}</form></section>
+  const p = S.profile, hide = i => S.ready || i === stap ? '' : ' hidden'
+  return `${S.ready || !stap ? installTip() : ''}<section>${S.ready ? '' : `<div class="lh" style="padding:0"><div class="prog" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < stap ? 'd' : i === stap ? 'n' : ''}"></i>`).join('')}</div><span>Stap ${stap + 1} van 4</span></div>`}<form id="form" novalidate>
+<fieldset${hide(0)}><legend>Je reis</legend><div class="grid"><label for="f-name"><span>Voornaam</span><input type="text" id="f-name" maxlength="30" value="${esc(p.name)}" autocomplete="given-name"></label><label for="f-depart"><span>Vertrekdatum</span><input type="date" id="f-depart" value="${p.depart}" min="${today()}"></label><label for="f-skiDays"><span>Aantal skidagen</span><input type="number" inputmode="numeric" id="f-skiDays" min="1" max="60" value="${p.skiDays}"></label><label for="f-park"><span>Park tegenover piste: <output id="parko">${p.park}</output>% park</span><input type="range" id="f-park" min="0" max="100" step="10" value="${p.park}"></label></div></fieldset>
+<fieldset${hide(1)}><legend>Je niveau</legend><div class="grid"><label for="f-exp"><span>Ervaring met krachttraining</span>${opt('f-exp', p.exp, [[0, 'Geen of heel weinig'], [1, 'Af en toe'], [2, 'Al maanden elke week']])}<small>Twijfel je? Kies de lagere.</small></label><label for="f-run"><span>Langste loopje, laatste 30 dagen (min)</span><input type="number" inputmode="numeric" id="f-run" min="0" max="120" value="${p.run}"></label><label for="f-age"><span>Leeftijd (mag leeg)</span><input type="number" inputmode="numeric" id="f-age" min="8" max="99" value="${p.age}"><small id="agetip">${ageTip(p.age)}</small></label></div></fieldset>
+<fieldset${hide(2)}><legend>Wanneer en waar</legend><span class="lab">Trainingsdagen</span><div class="days">${[1, 2, 3, 4, 5, 6, 0].map(d => `<label for="d-${d}"><input type="checkbox" id="d-${d}" aria-label="${WL[d]}"${p.days.includes(d) ? ' checked' : ''}><b>${WD[d]}</b></label>`).join('')}</div><p style="margin:8px 0 16px;color:var(--soft)">Aanrader: 3 tot 4 dagen, niet allemaal na elkaar.</p><div class="grid"><label for="f-hour"><span>Vast uur</span><input type="time" id="f-hour" value="${p.hour}"></label><label for="f-min"><span>Tijd per training</span>${opt('f-min', p.min, [[20, '20 minuten'], [30, '30 minuten'], [40, '40 minuten'], [50, '50 minuten'], [60, '60 minuten'], [75, '75 minuten']])}<small>Vanaf 30 minuten komt alles aan bod.</small></label><label for="f-place"><span>Waar meestal?</span>${opt('f-place', p.place, [['thuis', 'Thuis'], ['gym', 'Fitness']])}<small>Je kunt per training wisselen.</small></label></div><div style="margin-top:10px">${chk('g-band', p.gear.includes('band'), 'Ik heb thuis een elastische band')}${chk('g-gewicht', p.gear.includes('gewicht'), 'Ik heb thuis dumbbells of een kettlebell')}</div></fieldset>
+<fieldset${hide(3)}><legend>Pijn en zwakke plekken</legend><div class="grid">${Object.entries(Plan.AREAS).map(([k, n]) => `<label for="p-${k}"><span>${n}</span>${opt('p-' + k, p.pain[k], [[0, 'Geen klachten'], [1, 'Soms pijn of zwak'], [2, 'Vaak pijn']])}</label>`).join('')}</div><div style="margin-top:10px">${chk('f-kneeFlag', p.kneeFlag, 'Mijn knie zwelt, blokkeert of zakt soms door')}${chk('f-shoulderFlag', p.shoulderFlag, 'Mijn schouder schoot ooit uit de kom')}</div><p>Dit is je vaste startpunt. Pijn van de dag geef je in bij Vandaag, voor en na je training.</p><p style="color:var(--soft)">Je gegevens blijven in deze browser. Niemand anders ziet ze.</p></fieldset>
+${S.ready ? '' : `<div class="row" style="flex-wrap:nowrap;gap:10px">${stap ? '<button type="button" data-a="vorige" style="min-height:58px">Terug</button>' : ''}<button class="go" type="submit">${stap < 3 ? 'Volgende' : 'Maak mijn schema'}</button></div>`}</form></section>
 ${S.ready ? '<section><h2>Nieuw schema starten</h2><p>Je schema begint dan vandaag opnieuw. Je afgevinkte trainingen worden gewist, je tests blijven.</p><div class="row" id="reset"><button data-a="ask">Start opnieuw</button></div></section>' : ''}
-<section><h2>Back-up en andere toestellen</h2><p>Je voortgang staat alleen in deze browser. Kopieer af en toe je code, en plak ze op een ander toestel om daar verder te gaan. In de code staan ook je pijnklachten, dus deel ze niet zomaar.</p><textarea id="code" rows="3" aria-label="Back-upcode" placeholder="Plak hier een code"></textarea><div class="row" style="margin-top:10px"><button data-a="copy">Kopieer mijn code</button><button data-a="paste">Gebruik geplakte code</button></div></section>`
+${S.ready ? '<section><h2>Back-up en andere toestellen</h2>' : stap ? '<section hidden>' : '<section><details><summary>Ik heb al een back-upcode</summary><div>'}<p>Je voortgang staat alleen in deze browser. Kopieer af en toe je code, en plak ze op een ander toestel om daar verder te gaan. In de code staan ook je pijnklachten, dus deel ze niet zomaar.</p><textarea id="code" rows="3" aria-label="Back-upcode" placeholder="Plak hier een code"></textarea><div class="row" style="margin-top:10px">${S.ready ? '<button data-a="copy">Kopieer mijn code</button>' : ''}<button data-a="paste">Gebruik geplakte code</button></div>${S.ready || stap ? '' : '</div></details>'}</section>`
 }
 const ageTip = a => a !== '' && a < 16 ? 'Train met gewichten alleen onder begeleiding. Oefeningen met een halterstang laat de app weg.' : a >= 50 ? 'Lang niet gesport? Overleg eerst met je huisarts.' : ''
 function readForm() {
@@ -271,67 +342,82 @@ function readForm() {
 }
 
 // ---------- tekenen en bedienen
-const VIEWS = { vandaag: ['Vandaag', vToday], schema: ['Schema', vPlan], test: ['Test', vTest], verslag: ['Verslag', vReport], instellingen: ['Profiel', vSet] }
+const VIEWS = { vandaag: ['Vandaag', vToday, I.vlag], schema: ['Schema', vPlan, I.kalender], test: ['Test', vTest, I.klok], verslag: ['Verslag', vReport, I.boek], instellingen: ['Profiel', vSet, I.mens] }
+let toastT
+function toast(t) { const o = $('#toast'); o.textContent = t; o.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => o.classList.remove('on'), 4000) }
 function draw(top) {
   plan = Plan.schedule(S.profile, S.logs); hero(); save()
   $('#nav').hidden = !S.ready; const v = S.ready ? tab : 'instellingen'
-  $('#tabs').innerHTML = Object.entries(VIEWS).map(([k, [n]]) => `<button data-a="tab" data-v="${k}"${k === v ? ' aria-current="page"' : ''}>${n}</button>`).join('')
+  document.body.className = !S.ready ? 'intro' + stap : v === 'vandaag' && live != null ? 'live' : v
+  $('#tabs').innerHTML = Object.entries(VIEWS).map(([k, [n, , i]]) => `<button data-a="tab" data-v="${k}"${k === v ? ' aria-current="page"' : ''}>${ic(i)}${n}</button>`).join('')
   const open = [...document.querySelectorAll('#main details[open] summary')].map(x => x.textContent)
-  $('#main').innerHTML = `<div aria-live="polite">${msg ? `<p class="note">${msg}</p>` : ''}${canStore ? '' : '<p class="note warn">Deze browser bewaart niets. Kopieer je back-upcode bij Profiel voor je de pagina sluit.</p>'}</div>` + VIEWS[v][1]()
+  $('#main').innerHTML = `${canStore ? '' : '<p class="note warn">Deze browser bewaart niets. Kopieer je back-upcode bij Profiel voor je de pagina sluit.</p>'}` + VIEWS[v][1]()
   if (!top) document.querySelectorAll('#main summary').forEach(x => { if (open.includes(x.textContent)) x.parentNode.open = true })
-  msg = ''; if (top) scrollTo(0, $('#nav').offsetTop)
+  if (msg) toast(msg); else if (top) $('#toast').classList.remove('on'); msg = ''; fresh = null
+  if (top) { scrollTo(0, 0); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $('#main').animate([{ opacity: .4, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.16,1,.3,1)' }) }
 }
 
-let tick, end, audio
+let tick, end, audio, clockName
 function clock(sec, name) {
-  clearInterval(tick); end = Date.now() + sec * 1000; $('#timer').hidden = false; $('#timer span').textContent = name
+  clockName = name; clearInterval(tick); end = Date.now() + sec * 1000; $('#timer').hidden = false; $('#timer span').textContent = name
   try { audio ||= new AudioContext(); audio.resume() } catch {}
   const show = () => { const r = Math.max(0, Math.ceil((end - Date.now()) / 1000)); $('#timer b').textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`; if (!r) { clearInterval(tick); $('#timer span').textContent = 'Klaar'; beep(); setTimeout(() => { if (Date.now() >= end) $('#timer').hidden = true }, 2500) } }
   show(); tick = setInterval(show, 250)
 }
 function beep() { try { const o = audio.createOscillator(), g = audio.createGain(); g.gain.value = .15; o.frequency.value = 880; o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + .35) } catch {} navigator.vibrate?.(200) }
-$('#tstop').onclick = () => { clearInterval(tick); end = Infinity; $('#timer').hidden = true }
+const stopClock = () => { clearInterval(tick); end = Infinity; $('#timer').hidden = true }
+$('#tstop').onclick = stopClock
+$('#tplus').onclick = () => clock(Math.max(0, Math.ceil((end - Date.now()) / 1000)) + 15, clockName)
+// Scherm aan houden tijdens de training. Kan de gsm dit niet, dan gaat het scherm gewoon uit.
+let lock
+const awake = async () => { try { if (live != null && !document.hidden && (!lock || lock.released)) lock = await navigator.wakeLock.request('screen') } catch {} if (live == null) { lock?.release(); lock = null } }
 
 const now = () => { const d = new Date(); return `${today()}T${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}` }
 // Het pijnlijstje waar een knop of schuif bij hoort. Na de training vertrek je van wat je ervoor aangaf.
-const bag = w => w === 'nu' ? (S.now?.date === today() ? S.now : S.now = { date: today(), pains: {} }).pains : S.draft.pains ||= { ...nowPains() }
+const bag = w => (w === 'nu' && S.draft && delete S.draft.pains, w === 'nu') ? (S.now?.date === today() ? S.now : S.now = { date: today(), pains: {} }).pains : S.draft.pains ||= { ...nowPains() }
 const ACT = {
   pain: (v, b) => { const w = b.dataset.w, o = bag(w); if (o[v]) delete o[v]; else o[v] = 3; draw(); $(`[data-a=pain][data-w=${w}][data-v=${v}]`)?.focus() },
   worse: v => { morningAsk ||= []; if (v) morningAsk = morningAsk.includes(v) ? morningAsk.filter(x => x !== v) : [...morningAsk, v]; draw() },
-  tab: v => { tab = v; openDate = null; draw(true) },
+  hurt: v => { live = null; stopClock(); awake(); painOpen = !!v; if (!v) { S.now = null; if (S.draft) delete S.draft.pains } draw(); $('#pijn')?.scrollIntoView({ block: 'nearest' }); $(`[data-a=hurt][data-v="${v}"]`)?.focus({ preventScroll: true }) },
+  start: v => { const s = current(), d = draftFor(s); live = v ? +v : resume(steps(build(s), d), d); awake(); draw(true); $('#main h2')?.focus({ preventScroll: true }) },
+  step: v => { if (clockName !== 'Rust') stopClock(); live = +v; draw(true); $('#main h2')?.focus({ preventScroll: true }) },
+  quit: () => { live = null; stopClock(); awake(); draw(true) },
+  vorige: () => { readForm(); stap--; draw(true) },
+  tab: v => { tab = v; openDate = null; live = null; draw(true); if (v === 'schema') $('#next')?.scrollIntoView({ block: 'center' }) },
   open: v => { tab = 'vandaag'; openDate = v; draw(true) },
   mode: v => { S.draft.mode = v; draw() },
   place: v => { S.draft.place = v; S.draft.swaps = {}; draw() },
   swap: v => { S.draft.swaps[v] = (S.draft.swaps[v] | 0) + 1; draw() },
-  set: (v, b) => { const i = +b.dataset.i, n = S.draft.done[v] | 0, on = i >= n; S.draft.done[v] = on ? i + 1 : i; draw(); if (on) clock(+b.dataset.r, 'Rust'); $(`[data-a=set][data-v=${v}][data-i="${i}"]`)?.focus() },
+  set: (v, b) => { const i = +b.dataset.i, n = S.draft.done[v] | 0, on = i >= n, main = b.id; S.draft.done[v] = on ? i + 1 : i; stopClock(); draw(); if (on && +b.dataset.r) clock(+b.dataset.r, 'Rust'); $(main ? '#go' : `.sets [data-i="${i}"]`)?.focus({ preventScroll: true }) },
   clock: (v, b) => clock(+v, b.dataset.n),
-  finish: () => { $('#tstop').click(); const d = S.draft; const pains = { ...(d.pains || nowPains()) }, pain = Math.max(0, ...Object.values(pains)), type = plan.find(s => s.date === d.date).type, run = Math.min(300, Math.max(0, +$('#lop')?.value || 0)); S.logs[d.date] = { at: now(), type, rpe: d.rpe, pain, pains, mode: d.mode, ...(run && { run }) }; openDate = d.date; S.draft = null; S.now = null; morningAsk = null; msg = 'Training opgeslagen. Er staat een rode vlag bij op je piste.'; draw(true) },
+  finish: () => { stopClock(); const d = S.draft; const pains = { ...(d.pains || nowPains()) }, pain = Math.max(0, ...Object.values(pains)), type = plan.find(s => s.date === d.date).type, run = Math.min(300, Math.max(0, +$('#lop')?.value || 0)); S.logs[d.date] = { at: now(), type, rpe: d.rpe, pain, pains, mode: d.mode, ...(run && { run }) }; openDate = fresh = d.date; live = null; painOpen = false; awake(); S.draft = null; S.now = null; morningAsk = null; msg = 'Opgeslagen. Er staat een rode vlag bij op je piste.'; draw(true) },
   undo: v => { delete S.logs[v]; openDate = v; draw() },
   morning: v => { const l = Object.values(S.logs).sort((a, b) => a.at < b.at ? 1 : -1)[0]; l.morning = v; if (v === 'erger') l.worse = morningAsk; morningAsk = null; msg = v === 'ok' ? 'Goed zo. We bouwen verder op.' : 'Genoteerd. Je volgende training houdt er rekening mee.'; draw() },
   test: () => { const t = { date: today() }; for (const [k] of FIELDS) { const v = $('#t-' + k).value; if (v !== '') t[k] = Math.min(600, Math.max(0, +v)) } if (Object.keys(t).length < 2) msg = 'Vul minstens één resultaat in.'; else { S.tests = S.tests.filter(x => x.date !== t.date).concat(t); msg = 'Test opgeslagen.' } draw(true) },
   deltest: () => { S.tests.pop(); draw() },
   ask: () => { $('#reset').innerHTML = '<b>Zeker?</b><button data-a="reset">Ja, wis mijn trainingen</button><button data-a="tab" data-v="instellingen">Nee</button>' },
   reset: () => { S.logs = {}; S.draft = null; S.now = null; S.profile.start = today(); tab = 'vandaag'; msg = 'Nieuw schema gestart.'; draw(true) },
-  copy: async () => { const c = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S)))); $('#code').value = c; $('#code').select(); try { await navigator.clipboard.writeText(c); msg = 'Code gekopieerd.' } catch { msg = '' } if (msg) { const o = document.createElement('p'); o.textContent = msg; $('#code').after(o); msg = '' } },
-  paste: () => { try { const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('#code').value.trim()), c => c.charCodeAt(0)))); if (!o.profile) throw 0; S = load(o); tab = 'vandaag'; msg = 'Je gegevens zijn teruggezet.' } catch { msg = 'Die code klopt niet. Kopieer ze opnieuw en plak ze volledig.' } draw(true) },
+  copy: async () => { const c = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S)))); $('#code').value = c; $('#code').select(); try { await navigator.clipboard.writeText(c); toast('Code gekopieerd.') } catch { toast('Kopiëren lukte niet. Kopieer de code zelf uit het vak.') } },
+  paste: () => { try { const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('#code').value.trim()), c => c.charCodeAt(0)))); if (!o.profile) throw 0; S = load(o); live = null; tab = 'vandaag'; msg = 'Je gegevens zijn teruggezet.' } catch { msg = 'Die code klopt niet. Kopieer ze opnieuw en plak ze volledig.' } draw(true) },
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) ACT[b.dataset.a](b.dataset.v, b) })
 document.addEventListener('input', e => {
   const t = e.target
-  if (t.id === 'rpe') { S.draft.rpe = +t.value; $('#rpeo').textContent = t.value; save() }
+  if (t.id === 'rpe') { S.draft.rpe = +t.value; $('#rpeo').textContent = `${t.value} op 10, ${RPE(+t.value)}`; save() }
   if (t.classList.contains('ps')) { bag(t.dataset.w)[t.dataset.v] = +t.value; $(`#${t.id}-o`).textContent = t.value; save() }
   if (t.id === 'lop') { S.draft.run = +t.value || 0; save() }
   if (t.id.startsWith('kg-')) { const k = t.id.slice(3); if (+t.value > 0) S.kg[k] = Math.min(500, +t.value); else delete S.kg[k]; save() }
   if (t.id === 'f-park') $('#parko').textContent = t.value
 })
-document.addEventListener('change', e => { if (e.target.matches('.ps[data-w=nu]')) { const id = e.target.id; draw(); $('#' + id)?.focus() } if (e.target.closest('#form')) { readForm(); plan = Plan.schedule(S.profile, S.logs); hero(); save() } })
+document.addEventListener('change', e => { if (e.target.matches('.ps[data-w=nu]')) { const id = e.target.id; draw(); $('#' + id)?.focus() } if (e.target.closest('#form')) { readForm(); plan = Plan.schedule(S.profile, S.logs); hero(); save(); if (S.ready) toast('Opgeslagen') } })
 document.addEventListener('submit', e => {
   e.preventDefault(); readForm()
+  if (!S.ready && stap < 3) { stap++; draw(true); return }
   if (!S.ready) { S.profile.start = today(); S.ready = true; tab = 'vandaag'; msg = 'Je schema staat klaar.' + (Plan.diff(today(), S.profile.depart) > 0 ? ' Begin gerust met 5 minuten.' : '') }
   draw(true)
 })
 // Blijft de pagina 's nachts open, dan klopt "vandaag" daarna weer.
-let shown = today(); document.addEventListener('visibilitychange', () => { if (!document.hidden && shown !== today()) { shown = today(); if (tab !== 'instellingen' && tab !== 'test') draw() } })
+let shown = today(); document.addEventListener('visibilitychange', () => { awake(); if (!document.hidden && shown !== today()) { shown = today(); if (tab !== 'instellingen' && tab !== 'test') draw() } })
 
 addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { S = load(JSON.parse(e.newValue)); if (tab !== 'instellingen' && tab !== 'test') draw() } catch {} })
 
